@@ -2,6 +2,9 @@
 from fastapi import FastAPI
 from app.routes.issues import router as issues_router
 from app.routes.items import router as items_router
+from app.middleware.timer import timing_middleware
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI()
 
 # items= [
@@ -9,6 +12,15 @@ app = FastAPI()
 #     {"id": 2, "name": "Item 2", "description": "This is item 2"},
 #     {"id": 3, "name": "Item 3", "description": "This is item 3"}
 # ]
+
+app.middleware("http")(timing_middleware)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(issues_router)
 app.include_router(items_router)
